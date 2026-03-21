@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "activepieces": {
+      "url": "https://cloud.activepieces.com/api/v1/projects/4JHJyhBN3g8jbvBg12570/mcp-server/http",
+      "headers": {
+        "Authorization": "Bearer 5cqLaqdln6meTuNkSnVrIKmvtqv2Jhd2iggl7SWD0gnb7EMs89ialEWHh0dA7ippnBWkrcB9"
+      }
+    }
+  }
+}

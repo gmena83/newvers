@@ -12,12 +12,6 @@ const PipelineComplete: React.FC = () => {
   const [showGithub, setShowGithub] = useState(false);
   const [showFiles, setShowFiles] = useState(false);
 
-  if (pipelineState !== "complete") return null;
-
-  const minutes = Math.floor(elapsedTime / 60);
-  const seconds = elapsedTime % 60;
-
-  // eslint-disable-next-line react-hooks/rules-of-hooks
   const downloadZip = useCallback(async () => {
     const zip = new JSZip();
 
@@ -39,6 +33,11 @@ const PipelineComplete: React.FC = () => {
     a.click();
     URL.revokeObjectURL(url);
   }, [generatedFiles, researchReport]);
+
+  if (pipelineState !== "complete") return null;
+
+  const minutes = Math.floor(elapsedTime / 60);
+  const seconds = elapsedTime % 60;
 
   return (
     <>
