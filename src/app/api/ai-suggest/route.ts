@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { logger } from "@/lib/logger";
 import { generateJSON, generateText } from "@/lib/gemini";
 
 interface SuggestRequest {
@@ -73,7 +74,7 @@ DATA PRIVACY / SECURITY: ${body.data_privacy_security || "None specified"}`;
             );
             suggestion = validateSuggestion(result);
         } catch (jsonErr) {
-            console.warn("AI Suggest: generateJSON failed, trying raw text parse:", jsonErr);
+            logger.warn("AI Suggest: generateJSON failed, trying raw text parse:", jsonErr);
         }
 
         // If generateJSON failed, try raw text and manually extract JSON
@@ -91,7 +92,7 @@ DATA PRIVACY / SECURITY: ${body.data_privacy_security || "None specified"}`;
                     suggestion = validateSuggestion(parsed);
                 }
             } catch (fallbackErr) {
-                console.error("AI Suggest: Fallback text parse also failed:", fallbackErr);
+                logger.error("AI Suggest: Fallback text parse also failed:", fallbackErr);
             }
         }
 
@@ -104,7 +105,7 @@ DATA PRIVACY / SECURITY: ${body.data_privacy_security || "None specified"}`;
 
         return NextResponse.json(suggestion);
     } catch (err: unknown) {
-        console.error("AI Suggest error:", err);
+        logger.error("AI Suggest error:", err);
         const message =
             err instanceof Error ? err.message : "AI suggestion failed";
         return NextResponse.json({ error: message }, { status: 500 });

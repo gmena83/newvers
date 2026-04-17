@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { logger } from "@/lib/logger";
 import OpenAI from "openai";
 import { getSupabase } from "@/lib/supabase";
 import { FILE_ORDER } from "@/lib/constants";
@@ -67,7 +68,7 @@ export async function POST(req: NextRequest) {
             total: FILE_ORDER.length,
         });
     } catch (err: unknown) {
-        console.error("Generation error:", err);
+        logger.error("Generation error:", err);
         const message = err instanceof Error ? err.message : "Generation failed";
         return NextResponse.json({ error: message }, { status: 500 });
     }

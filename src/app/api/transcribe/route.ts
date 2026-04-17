@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { logger } from "@/lib/logger";
 import OpenAI from "openai";
 
 const CHUNK_SIZE = 24 * 1024 * 1024; // ~24MB to stay under 25MB limit
@@ -46,7 +47,7 @@ export async function POST(req: NextRequest) {
 
         return NextResponse.json({ transcript: transcripts.join(" ") });
     } catch (err: unknown) {
-        console.error("Transcription error:", err);
+        logger.error("Transcription error:", err);
         const message = err instanceof Error ? err.message : "Transcription failed";
         return NextResponse.json({ error: message }, { status: 500 });
     }
