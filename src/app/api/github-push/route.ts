@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { logger } from "@/lib/logger";
 
 interface PushFile {
     filename: string;
@@ -116,7 +117,7 @@ Thumbs.db
 
             // Security: Validate fileName to prevent path traversal
             if (!/^[a-zA-Z0-9._-]+$/.test(fileName) || fileName.includes("..")) {
-                console.warn(`Skipping invalid filename: ${fileName}`);
+                logger.warn(`Skipping invalid filename: ${fileName}`);
                 failedFiles.push(fileName);
                 continue;
             }
@@ -137,7 +138,7 @@ Thumbs.db
 
             if (!putRes.ok) {
                 const err = await putRes.json();
-                console.error(`Failed to commit ${fileName}:`, err);
+                logger.error(`Failed to commit ${fileName}:`, err);
                 failedFiles.push(fileName);
                 continue;
             }
@@ -153,7 +154,7 @@ Thumbs.db
             failedFiles,
         });
     } catch (err: unknown) {
-        console.error("GitHub push error:", err);
+        logger.error("GitHub push error:", err);
         const message = err instanceof Error ? err.message : "GitHub push failed";
         return NextResponse.json({ error: message }, { status: 500 });
     }

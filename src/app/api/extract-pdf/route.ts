@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { logger } from "@/lib/logger";
 
 export async function POST(req: NextRequest) {
     try {
@@ -62,7 +63,7 @@ export async function POST(req: NextRequest) {
 
         return NextResponse.json({ text });
     } catch (err: unknown) {
-        console.error("PDF extraction error:", err);
+        logger.error("PDF extraction error:", err);
         const message = err instanceof Error ? err.message : "PDF extraction failed";
         return NextResponse.json({ error: message }, { status: 500 });
     }
